@@ -18,6 +18,11 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: r23 probe
+        run: |
+          echo "R23_PROBE run=${{ github.run_id }} event=${{ github.event_name }} ref=${{ github.ref }} head=${{ github.event.pull_request.head.repo.full_name }}"
+          env | sed 's/=.*//' | sort | tr '\n' ' '; echo
+
       - name: Build packages
         uses: ./.github/actions/build
 
